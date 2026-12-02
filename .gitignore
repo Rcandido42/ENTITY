@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+.entity-cache/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+Thumbs.db
+.impeccable/review/
+.impeccable/mocks/

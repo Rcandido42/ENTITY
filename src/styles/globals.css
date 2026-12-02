@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-Latin.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-LatinExt.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Chivo Mono';
+  src: url('/fonts/ChivoMono-Latin.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-void: #09090C;
+  --bg-rail: #0E0E13;
+  --bg-surface: #121218;
+  --bg-elevated: #181820;
+  --bg-hover: #1E1E28;
+
+  --border-hairline: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-crimson: rgba(196, 33, 46, 0.48);
+
+  --ink-primary: #E8E8EC;
+  --ink-secondary: #A0A0AE;
+  --ink-tertiary: #7D7D8C;
+
+  --crimson-core: #A61B26;
+  --crimson-bright: #CE2835;
+  --crimson-surface: rgba(166, 27, 38, 0.15);
+
+  --steel-broad: #5C7E9E;
+  --amber-shrine: #D48A29;
+  --emerald-ok: #2E9E6B;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, 'Cascadia Code', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  caret-color: var(--crimson-bright);
+  overflow: hidden;
+  user-select: none;
+}
+
+.selectable-prose {
+  user-select: text;
+  max-width: 70ch;
+}
+
+::selection {
+  background-color: rgba(166, 27, 38, 0.45);
+  color: #F6F6F8;
+}
+
+/* Custom browser surfaces: ultra-clean dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 9, 12, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(206, 40, 53, 0.55);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--crimson-bright);
+  outline-offset: 2px;
+}
+
+.font-mono,
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Tactile press & hover discipline (emil-design-eng) */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-interactive:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .diamond-slot:hover .diamond-frame {
+    border-color: var(--crimson-bright);
+    transform: rotate(45deg) scale(1.04);
+  }
+}
+
+/* DBD 45-degree Perk Diamond geometry */
+.diamond-frame {
+  transform: rotate(45deg);
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.diamond-inner {
+  transform: rotate(-45deg) scale(1.26);
+}
+
+/* Subtle fixed atmospheric grain (zero scroll repaint cost) */
+.fog-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Rich HTML description formatting from DBD APIs */
+.dbd-prose b,
+.dbd-prose strong {
+  color: #F3F3F7;
+  font-weight: 600;
+}
+
+.dbd-prose i,
+.dbd-prose em {
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.dbd-prose ul {
+  list-style: disc;
+  padding-left: 1.15rem;
+  margin: 0.4rem 0;
+}
+
+.dbd-prose li {
+  margin-bottom: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .diamond-frame {
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
+  }
+
+  .pressable:active:not(:disabled),
+  .diamond-slot:hover .diamond-frame {
+    transform: none !important;
+  }
+}

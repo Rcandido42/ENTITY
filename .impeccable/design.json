@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T21:53:00Z",
+  "title": "Design System: ENTITY — Dead by Daylight Meta Companion",
+  "extensions": {
+    "colorMeta": {
+      "crimson-core": {
+        "role": "primary",
+        "displayName": "Dried Sacrificial Crimson",
+        "canonical": "#A61B26",
+        "tonalRamp": ["#26070A", "#450B10", "#681118", "#881620", "#A61B26", "#CE2835", "#E4626D", "#F4B4B9"]
+      },
+      "bg-void": {
+        "role": "neutral",
+        "displayName": "Obsidian Void",
+        "canonical": "#09090C",
+        "tonalRamp": ["#09090C", "#0E0E13", "#121218", "#181820", "#262632", "#7D7D8C", "#A0A0AE", "#E8E8EC"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "View titles and inspected entity names." },
+      "title": { "displayName": "Title", "purpose": "Pane section headers and build list titles." },
+      "body": { "displayName": "Body", "purpose": "Perk mechanics, strategies, and methodology prose." },
+      "label": { "displayName": "Telemetry Mono", "purpose": "Tabular rates, patch codes, speeds, and hotkeys." }
+    },
+    "shadows": [
+      {
+        "name": "dialog-float",
+        "value": "0 24px 64px rgba(0,0,0,0.78)",
+        "purpose": "Global command search and floating HUD elevation."
+      },
+      {
+        "name": "diamond-focus",
+        "value": "0 4px 16px rgba(166,27,38,0.32)",
+        "purpose": "Active 45-degree perk diamond highlight."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Responsive tactile press and hover transitions under 200ms."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Tactical Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action trigger for sync, build generation, and HUD pinning.",
+      "html": "<button class=\"ds-btn-primary\">CALCULAR BUILD IDEAL</button>",
+      "css": ".ds-btn-primary { background: #A61B26; color: #FFFFFF; border: 1px solid rgba(206,40,53,0.5); border-radius: 4px; padding: 8px 14px; font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform 140ms cubic-bezier(0.23,1,0.32,1), background-color 160ms ease; } .ds-btn-primary:hover { background: #CE2835; } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Provenance Telemetry Badge",
+      "kind": "chip",
+      "refersTo": "button-ghost",
+      "description": "Explicitly distinguishes official BHVR statistics from community and editorial data.",
+      "html": "<span class=\"ds-badge-official\"><span class=\"ds-dot\"></span>TELEMETRIA OFICIAL BHVR</span>",
+      "css": ".ds-badge-official { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(196,33,46,0.48); background: rgba(166,27,38,0.15); color: #F4B4B9; font-family: 'Chivo Mono', monospace; font-size: 10px; } .ds-dot { width: 6px; height: 6px; border-radius: 999px; background: #CE2835; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Forensic Trial Instrument",
+    "overview": "ENTITY treats Dead by Daylight meta analysis as a high-precision darkroom instrument rather than a distressed horror fan site. Operating in dimly lit gaming rooms alongside Borderless Windowed trials, the interface prioritizes low-glare obsidian and cold charcoal layers, 1px structural hairlines, tabular numerical discipline, and immediate master-detail inspection without modal clutter.",
+    "keyCharacteristics": [
+      "Off-black obsidian ground (#09090C) paired with stepped cold charcoal panes and 1px translucent hairlines.",
+      "Restrained dried-crimson accent (#A61B26 / #CE2835) reserved strictly for active states, S-Tier rings, and lethal kill-rate bars.",
+      "Self-hosted variable Archivo + Chivo Mono pairing with tabular numerals across all telemetry.",
+      "Ruled master-detail workspaces and a collapsible Compact In-Game HUD (468x174) over Borderless Windowed gameplay."
+    ],
+    "rules": [
+      {
+        "name": "The Restrained Crimson Rule",
+        "body": "Crimson occupies less than 8% of any screen; using red for large container fills or decorative background gradients is prohibited.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Every metric, percentage, movement speed, terror radius, and patch code sets font-variant-numeric: tabular-nums in Chivo Mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Division Rule",
+        "body": "Adjacent panes divide via 1px structural borders rather than nested drop-shadowed cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pair every statistical chart or usage claim with a ProvenanceBadge and exact observation window.",
+      "Do keep UI transitions under 220ms using --ease-out (cubic-bezier(0.23, 1, 0.32, 1)) and zero animation on Ctrl+K / global hotkey triggers.",
+      "Do use consistent @phosphor-icons/react strokes and SVG emblems across every control."
+    ],
+    "donts": [
+      "Don't invent pick rates, win rates, or escape percentages for perks or characters outside published official datasets.",
+      "Don't use emojis, uppercase kicker eyebrows above headings, neon purple/blue glows, or uniform 3-column feature card grids.",
+      "Don't inject into the game process, read memory, or claim Exclusive Fullscreen hooking."
+    ]
+  }
+}
